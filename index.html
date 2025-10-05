@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>retard.com – Tunizerre x LastMintue (parodie)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-body antialiased">
+  <div class="flex flex-col min-h-screen">
+    <header class="sticky top-0 z-50 transition-all duration-300 bg-transparent">
+      <div class="container mx-auto flex h-20 items-center justify-between px-4">
+        <a href="#" class="flex items-center gap-2" aria-label="Page d'accueil de retard.com">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+          <span class="text-xl font-bold">retard.com</span>
+        </a>
+        <nav class="hidden md:flex gap-6">
+          <a href="#recherche" class="text-sm font-medium text-muted-foreground hover:text-foreground">Recherche</a>
+          <a href="#retards" class="text-sm font-medium text-muted-foreground hover:text-foreground">Retards</a>
+          <a href="#offres" class="text-sm font-medium text-muted-foreground hover:text-foreground">Offres</a>
+          <a href="#sad" class="text-sm font-medium text-muted-foreground hover:text-foreground">S.A.D.</a>
+          <a href="#avis" class="text-sm font-medium text-muted-foreground hover:text-foreground">Avis</a>
+          <a href="#faq" class="text-sm font-medium text-muted-foreground hover:text-foreground">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:flex items-center gap-2 text-sm text-muted-foreground">
+            <span>Minutes perdues:</span>
+            <span id="minutes-lost-counter" class="font-mono font-bold text-accent">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow">
+      <section id="hero" class="relative overflow-hidden min-h-[80vh] flex items-center justify-center text-center bg-gradient-to-b from-background to-blue-900/20">
+        <div class="absolute inset-0">
+          <!-- Cloud icons can be added here if you have the SVG code -->
+        </div>
+        <div class="container relative z-10 px-4">
+          <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-foreground via-muted-foreground to-foreground">
+            retard.com
+          </h1>
+          <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-muted-foreground">
+            Réservez hier, arrivez demain (ou après-demain).
+          </p>
+          <p class="mt-2 text-sm max-w-2xl mx-auto text-primary/80">
+            Tunizerre ✈ LastMintue : quand l’imprévu devient notre cœur de métier.
+          </p>
+          <p class="mt-4 text-sm max-w-2xl mx-auto text-accent/90 italic">
+            Fun fact : le code OACI de Tunisair est <span class="font-bold not-italic">TAR</span>. Coïncidence ? On ne pense pas.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#recherche" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 transition-transform hover:scale-105">Chercher un vol (de retard)</a>
+            <a href="#retards" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-secondary text-secondary-foreground hover:bg-secondary/80 h-11 px-8 transition-transform hover:scale-105">Voir les retards en direct</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="recherche" class="container">
+        <h2 class="text-3xl font-bold tracking-tighter text-center sm:text-4xl md:text-5xl">Trouvez votre retard idéal</h2>
+        <p class="max-w-xl mx-auto mt-4 text-center text-muted-foreground">Notre algorithme de pointe garantit une expérience d'attente inoubliable.</p>
+        <div class="max-w-4xl mx-auto mt-8 bg-card rounded-lg shadow-sm">
+          <div class="p-6">
+            <form id="search-form" class="grid gap-4 md:grid-cols-2 lg:grid-cols-4 items-end">
+              <div class="grid gap-2">
+                <label for="from" class="text-sm font-medium">De</label>
+                <div class="relative">
+                  <input type="text" id="from" name="from" placeholder="TUN" value="TUN" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pl-4 uppercase" />
+                </div>
+                <p id="from-error" class="text-sm text-destructive h-4"></p>
+              </div>
+              <div class="grid gap-2">
+                <label for="to" class="text-sm font-medium">À</label>
+                <div class="relative">
+                  <input type="text" id="to" name="to" placeholder="ORY" value="ORY" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pl-4 uppercase" />
+                </div>
+                <p id="to-error" class="text-sm text-destructive h-4"></p>
+              </div>
+              <div class="grid gap-2">
+                <label for="departureDate" class="text-sm font-medium">Date de départ</label>
+                <div class="relative">
+                  <input type="text" id="departureDate" name="departureDate" value="Hier" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pl-4" />
+                </div>
+              </div>
+              <div class="grid gap-2">
+                <label for="delayClass" class="text-sm font-medium">Classe de retard</label>
+                <select id="delayClass" name="delayClass" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <option>Économique</option>
+                  <option>Business des excuses</option>
+                  <option>First Retard</option>
+                </select>
+              </div>
+              <div class="flex items-center space-x-2 md:col-span-2 lg:col-span-3 pt-4">
+                <input type="checkbox" id="flexible" class="h-4 w-4 rounded border-input" disabled checked />
+                <label for="flexible" class="text-sm text-muted-foreground">Je suis flexible de ± 72h (obligatoire)</label>
+              </div>
+              <button type="submit" id="search-button" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 w-full lg:w-auto">
+                Trouver mon retard
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="search-result-container" class="max-w-2xl mx-auto mt-8 hidden"></div>
+      </section>
+
+      <section id="retards" class="bg-card/50">
+        <div class="container">
+          <h2 class="text-3xl font-bold tracking-tighter text-center sm:text-4xl md:text-5xl">Retards en direct</h2>
+          <p class="max-w-xl mx-auto mt-4 text-center text-muted-foreground">Notre tableau d'affichage, plus imprévisible que la météo.</p>
+          <div class="mt-8 rounded-lg border overflow-hidden shadow-2xl bg-background">
+            <div class="relative w-full overflow-auto">
+              <table class="w-full caption-bottom text-sm">
+                <thead class="[&_tr]:border-b">
+                  <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted border-b-2 border-primary/50">
+                    <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground text-primary">Vol</th>
+                    <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground text-primary">De</th>
+                    <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground text-primary">À</th>
+                    <th class="h-12 px-4 text-center align-middle font-medium text-muted-foreground text-primary">Prévu</th>
+                    <th class="h-12 px-4 text-center align-middle font-medium text-muted-foreground text-primary">Nouvelle heure</th>
+                    <th class="h-12 px-4 text-right align-middle font-medium text-muted-foreground text-primary">Statut</th>
+                  </tr>
+                </thead>
+                <tbody id="flights-table-body" class="[&_tr:last-child]:border-0">
+                  <!-- Flight data will be injected here by script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mt-6 text-center">
+            <button id="add-delay-button" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4">Ajouter un retard aléatoire</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="offres" class="container">
+        <h2 class="text-3xl font-bold tracking-tighter text-center sm:text-4xl md:text-5xl">Offres Exclusives <span class="text-accent">LastMintue</span></h2>
+        <p class="max-w-xl mx-auto mt-4 text-center text-muted-foreground">Des opportunités à ne pas rater. Ou peut-être que si.</p>
+        <div class="grid gap-8 mt-12 md:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col transition-all hover:shadow-accent/20 hover:shadow-lg hover:-translate-y-1">
+            <div class="flex flex-col space-y-1.5 p-6 relative">
+              <div class="absolute top-4 right-4 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 bg-accent text-accent-foreground">-87%*</div>
+              <h3 class="text-2xl font-semibold leading-none tracking-tight">Aller simple (retard compris)</h3>
+              <p class="text-sm text-muted-foreground">dès 9,99€</p>
+            </div>
+            <div class="p-6 pt-0 flex-grow">
+              <p class="text-muted-foreground">Le frisson du départ, la certitude de l'attente.</p>
+            </div>
+            <div class="p-6 pt-0">
+              <p class="text-xs text-muted-foreground">*si votre vol part un jour.</p>
+            </div>
+          </div>
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col transition-all hover:shadow-accent/20 hover:shadow-lg hover:-translate-y-1">
+            <div class="flex flex-col space-y-1.5 p-6 relative">
+              <div class="absolute top-4 right-4 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 bg-accent text-accent-foreground">-87%*</div>
+              <h3 class="text-2xl font-semibold leading-none tracking-tight">Retour incertain</h3>
+              <p class="text-sm text-muted-foreground">reprogrammable 12 fois</p>
+            </div>
+            <div class="p-6 pt-0 flex-grow">
+              <p class="text-muted-foreground">Parfait pour ceux qui aiment les surprises. Et les aéroports.</p>
+            </div>
+            <div class="p-6 pt-0">
+              <p class="text-xs text-muted-foreground">*si votre vol part un jour.</p>
+            </div>
+          </div>
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col transition-all hover:shadow-accent/20 hover:shadow-lg hover:-translate-y-1">
+            <div class="flex flex-col space-y-1.5 p-6 relative">
+              <div class="absolute top-4 right-4 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 bg-accent text-accent-foreground">-87%*</div>
+              <h3 class="text-2xl font-semibold leading-none tracking-tight">Week-end prolongé malgré vous</h3>
+              <p class="text-sm text-muted-foreground">48h offertes par l'aéroport</p>
+            </div>
+            <div class="p-6 pt-0 flex-grow">
+              <p class="text-muted-foreground">Découvrez le charme caché des halls de transit.</p>
+            </div>
+            <div class="p-6 pt-0">
+              <p class="text-xs text-muted-foreground">*si votre vol part un jour.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sad" class="bg-card/50">
+        <div class="container">
+          <h2 class="text-3xl font-bold tracking-tighter text-center sm:text-4xl md:text-5xl">Service Après-Décollage (S.A.D.)</h2>
+          <p class="max-w-xl mx-auto mt-4 text-center text-muted-foreground">Votre parcours d'indemnisation simplifié. En théorie.</p>
+          <div id="sad-timeline-container" class="relative max-w-2xl mx-auto mt-12">
+            <div class="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-border"></div>
+            <!-- Timeline items will be injected here by script.js -->
+          </div>
+          <div class="text-center mt-8">
+            <button id="download-form-button" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-8">Télécharger le formulaire B42-bis-ter</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="avis" class="container">
+        <h2 class="text-3xl font-bold tracking-tighter text-center sm:text-4xl md:text-5xl">Ils ont attendu, ils témoignent</h2>
+        <p class="max-w-xl mx-auto mt-4 text-center text-muted-foreground">Leurs vies ont été changées. Littéralement décalées.</p>
+        <div class="grid gap-8 mt-12 md:grid-cols-3">
+          <div class="relative pt-6 bg-card rounded-lg shadow-md">
+            <div class="absolute top-0 left-6 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[15px] border-b-card -translate-y-full"></div>
+            <div class="p-6">
+              <blockquote class="text-lg italic">"J’ai lu Guerre et Paix en salle d’embarquement. Merci retard.com !"</blockquote>
+              <footer class="mt-4 text-right font-semibold text-primary">— Léo T.</footer>
+            </div>
+          </div>
+          <div class="relative pt-6 bg-card rounded-lg shadow-md">
+            <div class="absolute top-0 left-6 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[15px] border-b-card -translate-y-full"></div>
+            <div class="p-6">
+              <blockquote class="text-lg italic">"Mon retour était hier. On m’a proposé demain. Innovant."</blockquote>
+              <footer class="mt-4 text-right font-semibold text-primary">— Sarah C.</footer>
+            </div>
+          </div>
+          <div class="relative pt-6 bg-card rounded-lg shadow-md">
+            <div class="absolute top-0 left-6 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[15px] border-b-card -translate-y-full"></div>
+            <div class="p-6">
+              <blockquote class="text-lg italic">"Le pilote a dit qu’il “arrivait”. J'ai trouvé ça très inspirant."</blockquote>
+              <footer class="mt-4 text-right font-semibold text-primary">— Marc A.</footer>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="container">
+        <h2 class="text-3xl font-bold tracking-tighter text-center sm:text-4xl md:text-5xl">Questions Fréquemment Attendues</h2>
+        <p class="max-w-xl mx-auto mt-4 text-center text-muted-foreground">Les réponses que vous n'attendiez plus.</p>
+        <div id="faq-container" class="w-full max-w-3xl mx-auto mt-8">
+          <!-- FAQ items will be injected here by script.js -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-card/50 border-t">
+      <div class="container mx-auto px-4 py-12">
+        <div class="grid gap-8 md:grid-cols-3">
+          <div>
+            <h3 class="text-xl font-bold text-primary">retard.com</h3>
+            <p class="mt-2 text-sm text-muted-foreground">Tous retards garantis fictifs.</p>
+          </div>
+          <div class="md:col-span-2">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+              <div>
+                <h4 class="font-semibold text-foreground">Navigation</h4>
+                <ul class="mt-4 space-y-2">
+                  <li><a href="#recherche" class="text-sm text-muted-foreground hover:text-foreground">Recherche</a></li>
+                  <li><a href="#retards" class="text-sm text-muted-foreground hover:text-foreground">Retards</a></li>
+                  <li><a href="#offres" class="text-sm text-muted-foreground hover:text-foreground">Offres</a></li>
+                  <li><a href="#sad" class="text-sm text-muted-foreground hover:text-foreground">S.A.D.</a></li>
+                  <li><a href="#avis" class="text-sm text-muted-foreground hover:text-foreground">Avis</a></li>
+                  <li><a href="#faq" class="text-sm text-muted-foreground hover:text-foreground">FAQ</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold text-foreground">Services</h4>
+                <ul class="mt-4 space-y-2 text-sm text-muted-foreground">
+                  <li>Retard Garanti*</li>
+                  <li>Flexibilité par Obligation</li>
+                  <li>Patience+ (beta)</li>
+                  <li>Service Après-Décollage</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold text-foreground">Légal</h4>
+                <ul class="mt-4 space-y-2 text-sm text-muted-foreground">
+                  <li>Politique de patience</li>
+                  <li>Termes et conditions (floues)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 border-t pt-8 text-center text-xs text-muted-foreground">
+          <p class="max-w-3xl mx-auto">
+            <strong>Avertissement :</strong> Ce site est une œuvre satirique et parodique. "Tunizerre" et "LastMintue" sont des noms fictifs créés pour l'humour et n'ont aucun lien avec des entreprises ou marques réelles. Toute ressemblance avec des services existants est purement fortuite et relève de la blague. Ne tentez PAS de réserver un vol ici, sauf si vous aimez vraiment les aéroports.
+          </p>
+          <p class="mt-4">© 2024 retard.com – Conçu avec humour et une bonne dose de patience.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="fixed top-0 right-0 p-8 w-full max-w-sm z-[100]"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
